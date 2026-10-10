@@ -2,7 +2,7 @@
 
 In Obsidian, open Settings → Community plugins → Browse, search for Library, then install and enable it. Library needs Obsidian 1.8.7 or later and works on desktop and mobile.
 
-To install by hand, download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/Kigrok/obsidian-library-plugin/releases/latest), put them in `.obsidian/plugins/library/` inside your vault, and enable Library in Settings → Community plugins.
+To install by hand, download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/venvk/obsidian-library-plugin/releases/latest), put them in `.obsidian/plugins/library/` inside your vault, and enable Library in Settings → Community plugins.
 
 ## Add a title
 

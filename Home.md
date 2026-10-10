@@ -1,4 +1,4 @@
-Library keeps movies, series, books, anime, comics, games, and music as notes in your Obsidian vault and shows them as a gallery of cover cards. The [README](https://github.com/Kigrok/obsidian-library-plugin#readme) is the short tour; this wiki has the setup steps and the reference.
+Library keeps movies, series, books, anime, comics, games, and music as notes in your Obsidian vault and shows them as a gallery of cover cards. The [README](https://github.com/venvk/obsidian-library-plugin#readme) is the short tour; this wiki has the setup steps and the reference.
 
 ### Set up
 
@@ -19,4 +19,4 @@ Library keeps movies, series, books, anime, comics, games, and music as notes in
 
 Every command is in the command palette: open it and type Library.
 
-Report a bug or suggest an idea in [Issues](https://github.com/Kigrok/obsidian-library-plugin/issues/new/choose). Ask questions in [Discussions](https://github.com/Kigrok/obsidian-library-plugin/discussions).
+Report a bug or suggest an idea in [Issues](https://github.com/venvk/obsidian-library-plugin/issues/new/choose). Ask questions in [Discussions](https://github.com/venvk/obsidian-library-plugin/discussions).

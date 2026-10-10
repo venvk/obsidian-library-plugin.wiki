@@ -40,4 +40,4 @@ Yes. On mobile, Share opens the system share sheet; everything else works as on 
 
 ## Something else is wrong
 
-Open an [issue](https://github.com/Kigrok/obsidian-library-plugin/issues/new/choose) with the Library and Obsidian versions and any error that starts with `Library:` in the developer console (Ctrl+Shift+I, or Cmd+Option+I on macOS). Remove keys and tokens before you paste anything.
+Open an [issue](https://github.com/venvk/obsidian-library-plugin/issues/new/choose) with the Library and Obsidian versions and any error that starts with `Library:` in the developer console (Ctrl+Shift+I, or Cmd+Option+I on macOS). Remove keys and tokens before you paste anything.
