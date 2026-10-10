@@ -5,9 +5,10 @@ A series note's header lists the seasons. Open a season to see its episodes, wit
 - `Progress` counts the ticked episodes, written as `watched/total`.
 - A season's score is the average of its rated episodes. A season without rated episodes can take a score of its own.
 - `My Rating` is the average of the rated seasons.
-- `Complete` turns on when every episode is ticked, and off again when you untick one.
 
 Anime works the same way, as one season without episode titles.
+
+A series or an anime is done when its progress is full; there is no `Complete` to switch. A finished one (a series with an `End Year`, an anime that finished airing) then hides its progress. A running series at 100% keeps showing it, since new episodes may come.
 
 Until you tick anything, the first episodes up to the `Progress` count show as watched, so a `Progress` typed by hand carries over.
 
@@ -17,9 +18,17 @@ Chapters come from an edition's table of contents on Open Library. When none is 
 
 Without chapters, `Progress` counts pages. Change the first number by hand as you read.
 
-## Movies, albums, comics, and games
+A book is done when its progress is full, and then hides it; there is no `Complete` to switch.
 
-These have nothing to tick. Edit `Progress` in the note's properties, or turn on `Complete` when you finish. A movie starts at `0/1`, an album counts its tracks, and a comic its issues, volumes, or chapters. A game from RAWG starts at `0/1`; one from Steam or Wikidata has no total, so `Complete` and your score are what count.
+## Movies
+
+A movie is watched or not: turn on `Complete` in the note's properties when you have seen it. Movies have no progress.
+
+## Albums, comics, and games
+
+These have nothing to tick. Edit `Progress` in the note's properties, or turn on `Complete` when you finish. An album counts its tracks, and a comic its issues, volumes, or chapters. A game from RAWG starts at `0/1`; one from Steam or Wikidata has no total, so `Complete` and your score are what count.
+
+Notes from versions before 2.4.1 change once, when Library first opens them after the update: a series, anime, or book with `Complete` turned on gets full progress and loses `Complete`, and a movie's progress becomes `Complete`.
 
 ## Your score
 
@@ -27,7 +36,7 @@ These have nothing to tick. Edit `Progress` in the note's properties, or turn on
 
 ## Up next
 
-An eye on a card marks a title you haven't started: not complete, no progress yet (the first number of `Progress` is 0), and no score of yours. Up next, at the end of the Library tab, gathers these titles from every category, newest first, and folds and sorts like a category.
+An eye on a card marks a title you haven't started: not done, no progress yet (the first number of `Progress` is 0), and no score of yours. Up next, at the end of the Library tab, gathers these titles from every category, newest first, and folds and sorts like a category.
 
 In Settings → Library, turn off Up next block to hide it. With Not started in categories turned off, these titles show only in Up next.
 

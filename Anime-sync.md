@@ -30,9 +30,9 @@ Library says "Connected as" with your MyAnimeList name, and refreshes the MyAnim
 | `Push current note to MyAnimeList` | Sends the open note's progress, status, and score. |
 | `Pull progress from MyAnimeList` | Updates your anime notes from your MyAnimeList list. |
 
-- The status follows the note: a complete note is Completed, a note with ticked episodes is Watching, and a note with nothing ticked is Planning on AniList and Plan to Watch on MyAnimeList.
+- The status follows the note's progress: full progress is Completed, some episodes watched is Watching, and nothing watched is Planning on AniList and Plan to Watch on MyAnimeList.
 - The score is `My Rating`. AniList gets it on a 100-point scale (8.5 becomes 85) and shows it in your own score format; MyAnimeList gets a whole number from 1 to 10. A note without a score leaves the site's score as it is.
-- Pull moves progress forward and can mark a note complete. It never lowers the progress in a note and never changes `My Rating`.
+- Pull moves progress forward, and a title completed on the site fills the note's progress. It never lowers the progress in a note and never changes `My Rating`.
 
 ## Which notes sync
 

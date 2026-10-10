@@ -4,15 +4,9 @@ In Obsidian, open Settings → Community plugins → Browse, search for Library,
 
 To install by hand, download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/Kigrok/obsidian-library-plugin/releases/latest), put them in `.obsidian/plugins/library/` inside your vault, and enable Library in Settings → Community plugins.
 
-## Create a category
-
-A new install has no categories. Open Settings → Library → Categories, click Add category, give it a name, and pick its source: Movies, Series, Books, Comics, Games, Music, Anime, or Manual. The source decides where search looks; see [[Sources and API keys|Sources-and-API-keys]]. One category per kind of title is enough.
-
-A Manual category has no source. It makes a note with the title you type, and you fill in the rest.
-
 ## Add a title
 
-Open the Library tab with the library icon in the ribbon or the `Open Library` command. Press + at the top of the tab, or run `Add content`, pick a category, and type at least two letters of a title.
+Open the Library tab with the library icon in the ribbon or the `Open Library` command. Press + at the top of the tab, or run `Add content`. The list shows your categories, then each kind of title you have no category for yet, marked "new category". Pick one and type at least two letters of a title. The kind decides where search looks; see [[Sources and API keys|Sources-and-API-keys]].
 
 - Movies, series, games, and comics can be found by their title in another language: `унесённые призраками` finds Spirited Away.
 - For movies and series, a year after the title picks between films that share a name: `dune 1984`.
@@ -21,13 +15,20 @@ Picking a title that is already in your library opens its note instead of making
 
 The new note opens with its cover and properties filled in. All of it is in the note's frontmatter, so you can change any property by hand; see [[Note properties|Frontmatter-reference]].
 
-## Category settings
+The first title of a kind creates its category, named in your interface language, with a folder inside the library folder: `Library/Movies`, `Library/Books`, and so on. Manual makes a note with the title you type and no source; you fill in the rest.
 
-The chevron next to a category opens three more settings:
+## Categories and folders
 
-- Type value: a note belongs to the category whose Type value equals its `Type` property, capitals included. The default follows the source (`Movie`, `Series`, `Book`, `Comic`, `Game`, `Music`, `Anime`, `Manual`). Change it if your notes already use another word.
-- Folder: where new notes of the category go, for example `Media/Movies`. Library creates the folder when it needs it; left empty, notes go to the vault root. You can move notes later, since membership follows `Type`, not the folder.
-- Template: a note that new notes of the category start from. See [[Templates and skipped properties|Templates-and-skipped-properties]].
+Settings → Library → Categories lists your categories.
+
+- Library folder: where new categories get their folders, `Library` by default. Change it, and the categories inside it move along.
+- Add category makes a category by hand, for example a second one of the same kind.
+- The chevron next to a category opens three more settings:
+  - Type value: a note belongs to the category whose Type value equals its `Type` property, capitals included. The default follows the kind (`Movie`, `Series`, `Book`, `Comic`, `Game`, `Music`, `Anime`, `Manual`). Change it if your notes already use another word.
+  - Folder: where new notes of the category go. Left empty, notes go to the vault root.
+  - Template: a note that new notes of the category start from. See [[Templates and skipped properties|Templates-and-skipped-properties]].
+
+When the library folder or a category's folder changes, Library counts the category's notes in the old folder and asks before moving them; subfolders move along, and a note whose new place is taken stays where it is. Old folders left empty go to the trash. Membership follows `Type`, not the folder, so notes you keep elsewhere stay in their category.
 
 ## The Library tab
 

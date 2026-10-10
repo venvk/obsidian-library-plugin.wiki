@@ -1,4 +1,4 @@
-`Import Steam library` adds a note for every game you own on Steam, with the hours you played in `Playtime`. It needs a Games category.
+`Import Steam library` adds a note for every game you own on Steam, with the hours you played in `Playtime`. The notes go to your Games category, made with the first game if you have none.
 
 A game you added earlier from RAWG, or from Wikidata without a Steam page, gets a second note from the import; see the end of this page.
 

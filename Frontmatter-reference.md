@@ -30,7 +30,6 @@ Seasons:
         my_rating: 9
       # ...7 more episodes
 Progress: 8/42
-Complete: false
 Date: 01.03.2026
 Source: omdb
 Source ID: tt4574334
@@ -42,8 +41,8 @@ Source ID: tt4574334
 | Property | Meaning |
 | --- | --- |
 | `Type` | The category the note belongs to. It must equal the category's Type value. |
-| `Progress` | `watched/total`: episodes, chapters, pages, tracks, or issues; see [Progress and statistics](Progress-and-statistics). |
-| `Complete` | `true` once you finish the title. |
+| `Progress` | `watched/total`: episodes, chapters, pages, tracks, or issues; see [Progress and statistics](Progress-and-statistics). Movies have none. |
+| `Complete` | `true` once you finish a movie, an album, a comic, or a game. Series, anime, and books have none: they are done when their progress is full. |
 | `My Rating` | Your score from 1 to 10. With rated episodes, seasons, or chapters, their average. |
 | `Date` | The day you added the note, as `dd.mm.yyyy`. Sorting by date uses it. |
 | `Source` | The source family that filled the note. |
@@ -107,6 +106,6 @@ Library fetches a note again:
 - when you run `Refresh metadata for current note`, or `Refresh metadata of all notes`, which goes through the library one note at a time;
 - once after a plugin update or after you add or change a key, to fill in fields that are new.
 
-A refresh fills only empty fields, so values you edited stay. The source ratings (`Rating IMDB`, `Rating RT`, `Rating MC`, `Rating RAWG`, `Rating AniList`, `Rating MAL`) are updated to their current value; `My Rating` is never touched. A refresh also updates the episode total in `Progress` and adds new seasons and episode titles. Fields in Skip properties are never added.
+A refresh fills only empty fields, so values you edited stay. The source ratings (`Rating IMDB`, `Rating RT`, `Rating MC`, `Rating RAWG`, `Rating AniList`, `Rating MAL`) are updated to their current value; `My Rating` is never touched. A refresh also updates the episode total in `Progress` (movies have no progress) and adds new seasons and episode titles. Fields in Skip properties are never added.
 
 A note from RAWG, Comic Vine, or Google Books refreshes only while that service's key is set.
