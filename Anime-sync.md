@@ -1,39 +1,55 @@
-Connect AniList, MyAnimeList, or both, then send and fetch progress with the four commands below; nothing syncs on its own. Every anime note Library added works with either site, whichever one it came from. Pull updates the notes you already have and adds no new ones. Manga notes don't sync.
+Connect AniList, MyAnimeList, Kitsu, or any of them, in Settings → Library → Anime · Manga. Your lists arrive as notes, and your progress and scores go back. Every anime note works with all three sites, whichever one it came from.
 
-Keys and tokens stay in the plugin's settings in your vault and go only to their own service. If you sync or share your `.obsidian` folder, they go with it.
+General rules for connected accounts, such as when imports run and where tokens are kept, are on [[Connected accounts|Connected-accounts]].
 
-## Connect AniList
+## Connect
 
-1. Open [anilist.co/settings/developer](https://anilist.co/settings/developer) and create a new API client.
-2. Give it any name and the redirect URL `https://anilist.co/api/v2/oauth/pin`, then save. AniList shows the client's ID.
-3. In Settings → Library → AniList sync, paste the ID into AniList Client ID and click Connect.
-4. Approve access in the browser. AniList then shows a token; paste it into AniList access token.
-5. Test connection should answer "Connected as" with your AniList name.
+No developer app or Client ID is needed: press Connect.
 
-If Test connection later says "Token is missing or invalid", click Connect again and paste the new token.
+| Site | Desktop | Mobile |
+| --- | --- | --- |
+| AniList | Sign in on AniList's page in the window that opens. | Your browser opens AniList. Approve access, then copy the whole address the browser lands on, starting with `https://anilist.co/api/v2/oauth/pin#access_token=`, and paste it into the window Library opened. |
+| MyAnimeList | Sign in on MyAnimeList's page in the window that opens. | Your browser opens MyAnimeList. Approve access; the browser then tries to open an address starting with `http://localhost/?code=` and fails to load. That is expected: copy the whole address and paste it into the window Library opened. |
+| Kitsu | Sign in on Kitsu's site in the window that opens. | Enter your email or username and password. They go straight to Kitsu; Library keeps only the sign-in token. |
 
-## Connect MyAnimeList
+After connecting, the first import starts right away. MyAnimeList and Kitsu sign-ins renew on their own; if one is ever lost, the status in settings says Not connected, and Connect brings it back.
 
-1. Open [myanimelist.net/apiconfig](https://myanimelist.net/apiconfig), create a client, and fill in the form. The redirect URL must be `http://localhost`.
-2. In Settings → Library → MyAnimeList sync, paste the Client ID, and the Client Secret too if MyAnimeList shows one for your client.
-3. Click Connect and approve access in the browser.
-4. The browser then opens an address that starts with `http://localhost/?code=` and fails to load. That is expected: copy the whole address from the address bar and paste it into the window Library opened.
+## What comes in
 
-Library says "Connected as" with your MyAnimeList name, and refreshes the MyAnimeList token on its own from then on. If the connection is ever lost, Test connection says so; click Connect again.
-
-## Push and pull
-
-| Command | What it does |
+| Site | Imports |
 | --- | --- |
-| `Push current note to AniList` | Sends the open note's progress, status, and score. |
-| `Pull progress from AniList` | Updates your anime notes from your AniList list. |
-| `Push current note to MyAnimeList` | Sends the open note's progress, status, and score. |
-| `Pull progress from MyAnimeList` | Updates your anime notes from your MyAnimeList list. |
+| AniList | Your anime and manga lists |
+| MyAnimeList | Your anime and manga lists |
+| Kitsu | Your anime list |
 
-- The status follows the note's progress: full progress is Completed, some episodes watched is Watching, and nothing watched is Planning on AniList and Plan to Watch on MyAnimeList.
-- The score is `My Rating`. AniList gets it on a 100-point scale (8.5 becomes 85) and shows it in your own score format; MyAnimeList gets a whole number from 1 to 10. A note without a score leaves the site's score as it is.
-- Pull moves progress forward, and a title completed on the site fills the note's progress. It never lowers the progress in a note and never changes `My Rating`.
+Anime goes to your Anime category. Manga goes to a comics category of its own, made with the first manga. A title already in your library is updated, not added twice.
+
+Progress only moves forward, and a site's score fills `My Rating` only while the note has none. A note you edited since the last sync keeps your progress and score.
+
+Imports run on desktop once a day. Run one now with `Import from AniList`, `Import from MyAnimeList`, or `Import from Kitsu`; these work on mobile too.
+
+## What goes back
+
+| Site | When | Anime | Manga |
+| --- | --- | --- | --- |
+| AniList | When you run `Push current note to AniList` | ✓ | — |
+| MyAnimeList | A moment after you change a note; `Push current note to MyAnimeList` sends an open anime note now | ✓ | ✓ |
+| Kitsu | A moment after you change a note; `Push current note to Kitsu` sends the open note now | ✓ | — |
+
+What is sent:
+
+- Progress: the number of episodes or chapters watched or read.
+- Status: a finished title becomes Completed. `Push current note to AniList` and `Push current note to MyAnimeList` also set the rest from the progress: some progress is Current on AniList and Watching on MyAnimeList, none is Planning or Plan to Watch. The automatic pushes to MyAnimeList and Kitsu set only Completed, so an entry you put On Hold or Dropped on the site stays that way; a title new to your Kitsu list goes in as Current or Planned.
+- Score, from `My Rating`. AniList gets it on a 100-point scale (8.5 becomes 85) and shows it in your own score format. MyAnimeList gets a whole number from 1 to 10, and Kitsu the nearest half point. A note without a score leaves the site's score as it is.
+
+## Pull
+
+`Pull progress from AniList`, `Pull progress from MyAnimeList`, and `Pull progress from Kitsu` update the anime notes you already have from your list on that site, and add no new ones. Pull moves progress forward, and a title completed on the site fills the note's progress. It never lowers the progress in a note and never changes `My Rating`.
 
 ## Which notes sync
 
-Every note with `Source: anilist` syncs: a note added from AniList has the AniList id in `Source ID`, and a note added from MyAnimeList has `mal:` and the MyAnimeList id. Library finds the other site's entry through AniList, which knows both ids. A title one site doesn't list can't sync there: the push reports "MyAnimeList has no entry for this anime".
+Every anime note with `Source: anilist` syncs. A note added from AniList has the AniList id in `Source ID`, and a note added from MyAnimeList has `mal:` and the MyAnimeList id. Library finds a title's entry on the other sites through AniList, which knows the MyAnimeList id, and through Kitsu's own id mappings.
+
+A title a site doesn't list can't sync there: the push reports, for example, "MyAnimeList has no entry for this anime".
+
+Manga notes have `Source: comics` and `manga:` with the AniList id in `Source ID`; they sync with MyAnimeList.

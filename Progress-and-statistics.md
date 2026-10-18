@@ -5,6 +5,7 @@ A series note's header lists the seasons. Open a season to see its episodes, wit
 - `Progress` counts the ticked episodes, written as `watched/total`.
 - A season's score is the average of its rated episodes. A season without rated episodes can take a score of its own.
 - `My Rating` is the average of the rated seasons.
+- An episode that hasn't aired yet shows its air date, and Next episode in the header names the next one with its date, such as `S2E5 · Fri, 7 Nov`. Only air dates before the end of the current year are shown.
 
 Anime works the same way, as one season without episode titles.
 
@@ -22,30 +23,44 @@ A book is done when its progress is full, and then hides it; there is no `Comple
 
 ## Movies
 
-A movie is watched or not: turn on `Complete` in the note's properties when you have seen it. Movies have no progress.
+A movie is watched or not: turn on `Complete` in the note's properties when you have seen it. Movies have no progress. A movie you rate on IMDb or watch on Netflix is marked for you; see [[IMDb and Netflix|IMDb-and-Netflix]].
 
-## Albums, comics, and games
+## Games
 
-These have nothing to tick. Edit `Progress` in the note's properties, or turn on `Complete` when you finish. An album counts its tracks, and a comic its issues, volumes, or chapters. A game from RAWG starts at `0/1`; one from Steam or Wikidata has no total, so `Complete` and your score are what count.
+A game from PlayStation or Steam gets its progress from your trophies or achievements: `Progress` is the share you have, and `Complete` turns on with the platinum trophy or the last achievement; see [[Game libraries|Game-libraries]]. Otherwise turn on `Complete` when you finish a game. A game from RAWG starts at `0/1`.
 
-Notes from versions before 2.4.1 change once, when Library first opens them after the update: a series, anime, or book with `Complete` turned on gets full progress and loses `Complete`, and a movie's progress becomes `Complete`.
+## Albums and comics
+
+These have nothing to tick. Edit `Progress` in the note's properties, or turn on `Complete` when you finish. An album counts its tracks, and a comic its issues, volumes, or chapters.
 
 ## Your score
 
-`My Rating` is your score from 1 to 10. For series, anime, and books it follows your episode, season, or chapter scores; elsewhere, type it in the note's properties. Refresh never changes it.
+`My Rating` is your score from 1 to 10. For series, anime, and books it follows your episode, season, or chapter scores; elsewhere, type it in the note's properties. Refresh never changes it. Connected accounts fill it only while it is empty; see [[Connected accounts|Connected-accounts]].
 
 ## Up next
 
-An eye on a card marks a title you haven't started: not done, no progress yet (the first number of `Progress` is 0), and no score of yours. Up next, at the end of the Library tab, gathers these titles from every category, newest first, and folds and sorts like a category.
+An eye on a card marks a title you haven't started: not done, no progress yet (the first number of `Progress` is 0), no playtime, and no score of yours. Up next, at the end of the Library tab, gathers these titles from every category, newest first, and folds and sorts like a category. With titles from several categories, the chips above it show one category at a time.
 
-In Settings → Library, turn off Up next block to hide it. With Not started in categories turned off, these titles show only in Up next.
+In Settings → Library, turn off Up next block to hide it. With Not started in categories turned off, these titles show only in Up next. A category can also put them first with the Not started sort.
+
+## Soon
+
+Soon, near the top of the Library tab, lists the next episodes of the series and anime you are watching, up to 20, soonest first, with their air dates. Episodes airing after the end of the current year are left out. Click one to open its note.
+
+A title counts as watching when you have ticked at least one episode, and, for a series, while it has no `End Year`. Air dates come from Cinemeta for series and from AniList or MyAnimeList for anime, and are checked twice a day.
+
+Settings → Library → Soon hides it.
 
 ## Statistics panel
 
-The panel at the top of the Library tab shows the columns you pick in Settings → Library → Statistics:
+The panel at the top of the Library tab shows the columns you pick in Settings → Library → Statistics. Add top offers:
 
-- the three highest-rated titles of a category, by your score, or by the IMDb rating while you haven't scored them;
-- the three most common values of any property your notes use, such as genres, creators, actors, or a `Shelf` from your [[template|Templates-and-skipped-properties]] (Add top, then pick the property);
-- Watch time: the hours you spent on movies, series, and anime, per category.
+- a category: its three highest-rated titles, by your score, or by the IMDb rating while you haven't scored them;
+- a property: the three most common values of any property your notes use, such as genres, creators, actors, or a `Shelf` from your [[template|Templates-and-skipped-properties]];
+- a platform you connected: PlayStation (games, time played, trophy level, and trophies by grade), MyAnimeList (anime and manga on your lists), and Nintendo Switch (games and time played).
 
-Watch time multiplies `Runtime` by the episodes you watched; a finished title counts in full. A note without `Runtime` isn't counted and shows up as "without runtime".
+Time spent shows the hours you spent on movies, series, anime, and games, per category, and below it one comparison a day, such as how many times Apollo 11 could have flown to the Moon and back. Turn it off with the Time spent switch.
+
+Time for movies, series, and anime multiplies `Runtime` by the episodes you watched; a finished title counts in full. A note without `Runtime` isn't counted and shows up as "without runtime". Games count their `Playtime`.
+
+The title row of each section shows the same time for its own titles, music included: an album's `Runtime` counts by the share of tracks you played.
